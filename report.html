@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizMap AI — Startup & Location Report</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar fade-in">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">BM</span>
+        <span>BizMap AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">1. Overview</a>
+        <a href="explorer.html" class="nav-link">2. Location & Categories</a>
+        <a href="report.html" class="nav-link active">3. AI Report</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="reportContainer">
+    <div class="section-header fade-up">
+      <span class="eyebrow">Step 3 of 3 • AI Feasibility Analysis</span>
+      <h1 id="reportTitle">Business Opportunity Report</h1>
+      <p class="muted" id="reportSubtitle">Loading your analyzed location and category plan...</p>
+    </div>
+
+    <!-- Summary Metrics -->
+    <section class="grid-3 fade-up delay-1" style="margin-bottom: 1.5rem;">
+      <div class="stat-box">
+        <span class="muted">Estimated Startup Budget</span>
+        <div class="stat-value" id="budgetValue">—</div>
+        <p class="muted" id="budgetNote" style="margin-top: 0.35rem;"></p>
+      </div>
+
+      <div class="stat-box">
+        <span class="muted">Best Place to Start</span>
+        <div class="stat-value" id="bestPlaceValue">—</div>
+        <p class="muted" id="bestPlaceNote" style="margin-top: 0.35rem;"></p>
+      </div>
+
+      <div class="stat-box">
+        <span class="muted">Selected Category & Format</span>
+        <div class="stat-value" id="categoryValue">—</div>
+        <p class="muted" id="categoryNote" style="margin-top: 0.35rem;"></p>
+      </div>
+    </section>
+
+    <!-- Map Zone Preview + How to Start -->
+    <section class="grid-2 fade-up delay-2">
+      <div class="panel" style="margin-bottom: 0;">
+        <span class="eyebrow">Location Map Preview</span>
+        <h2 style="margin-bottom: 0.6rem;">Target Zone & Footfall Focus</h2>
+        <p class="muted" style="margin-bottom: 1rem;">
+          Visual zone pin for your chosen market. Connect a live map API (such as Leaflet or Google Maps) in
+          <code>script.js</code> when deploying with real-time coordinates.
+        </p>
+
+        <div class="map-canvas" id="mapPreview">
+          <div>
+            <span class="tag highlight" id="mapCountryTag">COUNTRY</span>
+            <h3 id="mapLocationHeading" style="margin-top: 0.35rem;">Target Location</h3>
+          </div>
+
+          <div class="map-pin" id="mapPinLabel">
+            <span>●</span>
+            <span id="mapPinText">Business Spot</span>
+          </div>
+
+          <div class="muted" id="mapFootfallNote">
+            Footfall & visibility zone active
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom: 0;">
+        <span class="eyebrow">Execution Roadmap</span>
+        <h2>How to Start</h2>
+        <p class="muted">Actionable steps tailored to your chosen country, spot, and category:</p>
+        <ul class="checklist" id="howToStartList"></ul>
+      </div>
+    </section>
+
+    <div style="margin-top: 2rem; display: flex; gap: 0.85rem; flex-wrap: wrap;" class="fade-up delay-3">
+      <a href="explorer.html" class="btn-secondary">← Change Location or Category</a>
+      <a href="index.html" class="btn-secondary">Back to Front Page</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    BizMap AI • Estimates are planning guides; verify local permits and lease rates before signing.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

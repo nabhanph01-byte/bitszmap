@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizMap AI — Location & Category Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar fade-in">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">BM</span>
+        <span>BizMap AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">1. Overview</a>
+        <a href="explorer.html" class="nav-link active">2. Location & Categories</a>
+        <a href="report.html" class="nav-link">3. AI Report</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="section-header fade-up">
+      <span class="eyebrow">Step 2 of 3 • Interactive Selector</span>
+      <h1>Select Country, Location & Business Categories</h1>
+      <p class="muted">
+        Complete the required fields below. The <strong>Analyze Business</strong> button stays locked until your country,
+        location, and category details are filled in.
+      </p>
+    </div>
+
+    <form id="explorerForm" novalidate>
+      <!-- Country & Custom Location -->
+      <section class="panel fade-up delay-1">
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="countrySelect" class="field-label">1. Select Country *</label>
+            <select id="countrySelect" required>
+              <option value="">-- Choose a country --</option>
+              <option value="India">India</option>
+              <option value="Oman">Oman</option>
+              <option value="Saudi Arabia">Saudi Arabia</option>
+              <option value="UAE">UAE</option>
+              <option value="Qatar">Qatar</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="customLocationInput" class="field-label">2. Your Target City / Area / Street *</label>
+            <input
+              type="text"
+              id="customLocationInput"
+              placeholder="e.g., MG Road Kochi, Al Khuwair Muscat, Deira Dubai..."
+              required
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Places in Kerala + Busiest Place in India -->
+      <section class="panel fade-up delay-2">
+        <div class="field-group">
+          <label class="field-label">3. Quick-Pick 5 Places in Kerala (Click to auto-fill location)</label>
+          <div class="chip-grid" id="keralaSpots">
+            <div class="spot-card" data-location="Kochi (MG Road / Edappally), Kerala">
+              <span class="tag">Kerala Spot 1</span>
+              <h3>Kochi</h3>
+              <p class="muted">Metro transit, retail malls & high daily footfall.</p>
+            </div>
+            <div class="spot-card" data-location="Thiruvananthapuram (Technopark / East Fort), Kerala">
+              <span class="tag">Kerala Spot 2</span>
+              <h3>Thiruvananthapuram</h3>
+              <p class="muted">IT corridor commuters, offices & temple town crowds.</p>
+            </div>
+            <div class="spot-card" data-location="Kozhikode (SM Street / Hilite), Kerala">
+              <span class="tag">Kerala Spot 3</span>
+              <h3>Kozhikode</h3>
+              <p class="muted">Historic trade street, food culture & busy shopping.</p>
+            </div>
+            <div class="spot-card" data-location="Thrissur (Swaraj Round), Kerala">
+              <span class="tag">Kerala Spot 4</span>
+              <h3>Thrissur</h3>
+              <p class="muted">Central transport hub, gold/cloth retail & steady traffic.</p>
+            </div>
+            <div class="spot-card" data-location="Kottayam (Town & MC Road), Kerala">
+              <span class="tag">Kerala Spot 5</span>
+              <h3>Kottayam</h3>
+              <p class="muted">Highway junction, colleges & morning/evening commuters.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">4. Busiest Commercial Hub in India (Click to select)</label>
+          <div class="spot-card" id="busiestIndiaCard" data-location="Chandni Chowk & Connaught Place Corridor, Delhi / Mumbai Fort-Dadar Hub, India">
+            <span class="tag highlight">Busiest Spot in India</span>
+            <h3>Connaught Place & Chandni Chowk Corridor (Delhi) / Dadar–Fort Hub (Mumbai)</h3>
+            <p class="muted">
+              Extreme daily pedestrian and transit volume—ideal for high-turnover food/tea, fast retail, and commuter services,
+              though rent and competition are high.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Categories -->
+      <section class="panel fade-up delay-3">
+        <div class="field-group">
+          <label class="field-label">5. Select Primary Business Category (6 Categories) *</label>
+          <div class="chip-grid" id="categoryChips">
+            <button type="button" class="choice-chip" data-category="Cloth Shop">Cloth Shop</button>
+            <button type="button" class="choice-chip" data-category="Tea Stall">Tea Stall</button>
+            <button type="button" class="choice-chip" data-category="Mechanic">Mechanic</button>
+            <button type="button" class="choice-chip" data-category="EV Charging">EV Charging</button>
+            <button type="button" class="choice-chip" data-category="Small Grocery / Kirana">Small Grocery</button>
+            <button type="button" class="choice-chip" data-category="Mobile & Gadget Repair">Mobile & Repair</button>
+          </div>
+          <input type="hidden" id="selectedCategory" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="shopScaleSelect" class="field-label">6. Business Format / Scale *</label>
+            <select id="shopScaleSelect" required>
+              <option value="">-- Select format --</option>
+              <option value="Small Shop / Kiosk">Small Shop / Kiosk</option>
+              <option value="Tea Stall / Express Counter">Tea Stall / Express Counter</option>
+              <option value="Service Bay / Roadside Station">Service Bay / Roadside Station</option>
+              <option value="Full Retail Storefront">Full Retail Storefront</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="categoryNotesInput" class="field-label">7. Category Focus & Target Customer Details *</label>
+            <input
+              type="text"
+              id="categoryNotesInput"
+              placeholder="e.g., Budget cotton wear, evening office tea, 2-wheeler service, fast EV charger..."
+              required
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Validation + Analyze Button -->
+      <div class="submit-bar fade-up delay-4">
+        <button type="submit" id="analyzeBtn" class="btn-analyze" disabled>
+          Analyze Business Opportunity →
+        </button>
+        <p id="validationHint" class="validation-hint">
+          Fill in Country, Location, 1 of the 6 Categories, Format, and Category Details to unlock analysis.
+        </p>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    BizMap AI • Complete all required fields to run analysis
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
